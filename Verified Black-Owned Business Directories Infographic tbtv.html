@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verified Black-Owned Business Directories</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .infographic {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo-section {
+            margin-bottom: 25px;
+        }
+        
+        .show-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px;
+        }
+        
+        .main-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .stats-bar {
+            background: #f8f9fa;
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 3px solid #e9ecef;
+        }
+        
+        .stat-item {
+            text-align: center;
+            margin: 0 30px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2d3436;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #636e72;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .directories-grid {
+            padding: 50px 40px;
+            background: #ffffff;
+        }
+        
+        .grid-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #2d3436;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+        
+        .directory-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .directory-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid #f1f3f4;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .directory-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00b894, #00cec9);
+        }
+        
+        .directory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: #00b894;
+        }
+        
+        .directory-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2d3436;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .directory-description {
+            color: #636e72;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .directory-link {
+            display: inline-flex;
+            align-items: center;
+            color: #00b894;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(0, 184, 148, 0.1);
+        }
+        
+        .directory-link:hover {
+            background: #00b894;
+            color: white;
+            transform: translateX(3px);
+        }
+        
+        .directory-link::after {
+            content: '→';
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .directory-link:hover::after {
+            transform: translateX(3px);
+        }
+        
+        .footer {
+            background: #2d3436;
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .show-info {
+            margin-bottom: 25px;
+        }
+        
+        .show-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #00b894;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .contact-link:hover {
+            background: #00b894;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.3);
+        }
+        
+        .footer-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 25px 0;
+        }
+        
+        .footer-text {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .footer-subtext {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        .icon {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .show-logo {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .directories-grid {
+                padding: 30px 20px;
+            }
+            
+            .directory-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .stat-item {
+                margin: 0;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="infographic">
+        <div class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23000'/%3E%3Ctext x='100' y='80' text-anchor='middle' fill='white' font-family='Arial Black, sans-serif' font-size='32' font-weight='900'%3E.TIM%3C/text%3E%3Ctext x='100' y='130' text-anchor='middle' fill='white' font-family='Arial Black, sans-serif' font-size='40' font-weight='900'%3EBLACK%3C/text%3E%3Ctext x='100' y='170' text-anchor='middle' fill='white' font-family='Arial Black, sans-serif' font-size='32' font-weight='900'%3ESHOW.%3C/text%3E%3Ccircle cx='30' cy='50' r='8' fill='%23cc4125'/%3E%3Ccircle cx='170' cy='170' r='8' fill='%23cc4125'/%3E%3C/svg%3E" alt="Tim Black Show Logo" class="show-logo">
+                </div>
+                <h1 class="main-title">🏪 Verified Black-Owned Business Directories</h1>
+                <p class="subtitle">Your comprehensive guide to supporting Black entrepreneurship</p>
+            </div>
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number">6</span>
+                <span class="stat-label">Verified Directories</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Community Focused</span>
+            </div>
+        </div>
+        
+        <div class="directories-grid">
+            <h2 class="grid-title">Find & Support Black-Owned Businesses</h2>
+            
+            <div class="directory-cards">
+                <div class="directory-card">
+                    <h3 class="directory-name">🛒 We Buy Black</h3>
+                    <p class="directory-description">Marketplace exclusively for Black-owned products</p>
+                    <a href="https://www.webuyblack.com" class="directory-link" target="_blank">Visit Directory</a>
+                </div>
+                
+                <div class="directory-card">
+                    <h3 class="directory-name">🏛️ Official Black Wall Street</h3>
+                    <p class="directory-description">Searchable directory of Black-owned businesses by location/category</p>
+                    <a href="https://www.officialblackwallstreet.com" class="directory-link" target="_blank">Visit Directory</a>
+                </div>
+                
+                <div class="directory-card">
+                    <h3 class="directory-name">👩🏾‍💼 Buy From a Black Woman</h3>
+                    <p class="directory-description">Nonprofit promoting Black women-owned businesses</p>
+                    <a href="https://www.buyfromablackwoman.org" class="directory-link" target="_blank">Visit Directory</a>
+                </div>
+                
+                <div class="directory-card">
+                    <h3 class="directory-name">🗽 Black-Owned Brooklyn</h3>
+                    <p class="directory-description">Curated guide to Black-owned businesses in Brooklyn and beyond</p>
+                    <a href="https://www.blackownedbrooklyn.com" class="directory-link" target="_blank">Visit Directory</a>
+                </div>
+                
+                <div class="directory-card">
+                    <h3 class="directory-name">🇺🇸 Support Black Owned (SBO)</h3>
+                    <p class="directory-description">Broad national directory of Black-owned businesses</p>
+                    <a href="https://www.supportblackowned.com" class="directory-link" target="_blank">Visit Directory</a>
+                </div>
+                
+                <div class="directory-card">
+                    <h3 class="directory-name">🌍 AfroBizWorld</h3>
+                    <p class="directory-description">Directory of Black-owned businesses in the U.S. and Canada</p>
+                    <a href="https://www.afrobizworld.com" class="directory-link" target="_blank">Visit Directory</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="show-info">
+                <h3 class="show-title">Presented by The Tim Black Show</h3>
+                <div class="contact-links">
+                    <a href="https://TimBlackTV.com" target="_blank" class="contact-link">🌐 TimBlackTV.com</a>
+                    <a href="mailto:contact@timblacktv.com" class="contact-link">📧 contact@timblacktv.com</a>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <p class="footer-text">💡 <strong>Every Purchase Makes a Difference</strong></p>
+            <p class="footer-subtext">Supporting Black-owned businesses strengthens communities and builds generational wealth</p>
+        </div>
+    </div>
+</body>
+</html>
